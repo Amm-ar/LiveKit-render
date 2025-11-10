@@ -1,0 +1,43 @@
+# LiveKit Server Configuration
+# This is a sample configuration file for LiveKit Server.
+# For more details, see https://docs.livekit.io/server/configuration/
+
+# API keys and secrets
+api_key: ${LIVEKIT_API_KEY}
+api_secret: ${LIVEKIT_API_SECRET}
+
+# Redis configuration for clustering and state management
+redis:
+  address: ${LIVEKIT_REDIS_ADDRESS}
+  password: ${LIVEKIT_REDIS_PASSWORD}
+
+# TURN/STUN configuration for NAT traversal
+turn:
+  enabled: true
+  domain: ${LIVEKIT_TURN_HOST}
+  port: ${LIVEKIT_TURN_PORT}
+  username: ${LIVEKIT_TURN_USERNAME}
+  password: ${LIVEKIT_TURN_PASSWORD}
+
+# Signaling port
+port: 7880
+
+# Logging
+logging:
+  level: info
+
+# Room configuration
+room:
+  # Maximum participants per room
+  max_participants: 100
+  # Empty room timeout in seconds
+  empty_timeout: 300
+
+# WebRTC configuration
+rtc:
+  # ICE servers
+  ice_servers:
+    - urls: ["stun:stun.l.google.com:19302"]
+    - urls: ["turn:${LIVEKIT_TURN_HOST}:${LIVEKIT_TURN_PORT}"]
+      username: ${LIVEKIT_TURN_USERNAME}
+      credential: ${LIVEKIT_TURN_PASSWORD}
